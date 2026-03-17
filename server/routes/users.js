@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // const express = require('express');
 import express from 'express';
 
@@ -10,3 +11,7 @@ router.get('/', (req, res, _next) => {
 
 // module.exports = router;
 export default router;
+=======
+import usersRouter from "../modules/users/users.routes.js";
+export default usersRouter;
+>>>>>>> d603a98 (✨ feat: implement home and users modules with routing and service layers)
