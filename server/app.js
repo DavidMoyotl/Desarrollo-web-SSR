@@ -11,6 +11,7 @@ import morgan from 'morgan'
 // IMPORTS para crear Dirname
 import { fileURLToPath } from 'node:url'
 
+<<<<<<< HEAD
 // Importa rutas de la aplicacion
 // eslint-disable-next-line import-x/no-useless-path-segments
 import indexRouter from "./routes/index.js"
@@ -20,6 +21,14 @@ import usersRouter from './routes/users.js'
 import configureHandlebars from './lib/handlebars.js'
 // Importando la configuracion de winston logger
 import logger from "./lib/winston.js"
+=======
+import { homeRouter, logsRouter } from "#routes/index.js";
+import usersRouter from "#routes/users.js";
+// Importando el configurador de Handlebars para Express
+import { configureHandlebars } from "./lib/handlebars.js";
+// Importando la configuracion de Winston para el logger
+import logger from "./lib/winston.js";
+>>>>>>> ccf451c (✨ feat: update routing to include logsRouter and replace indexRouter with homeRouter)
 
 // Creando Variables de rutas
 const __filename = fileURLToPath(import.meta.url)
@@ -50,6 +59,7 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname,'..', 'dist')));
 }
 
+<<<<<<< HEAD
 // Configurar la carpeta de archivos estaticos
 logger.info('🖌️ Creando Servidor de Archivos Estáticos')
 app.use(express.static(path.join(__dirname,'..', 'public')));
@@ -58,6 +68,14 @@ app.use(express.static(path.join(__dirname,'..', 'public')));
 logger.info('🚌 Registrando Rutas')
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+=======
+app.use("/", homeRouter);
+app.use("/users", usersRouter);
+>>>>>>> ccf451c (✨ feat: update routing to include logsRouter and replace indexRouter with homeRouter)
+
+if (process.env.NODE_ENV !== "production") {
+  app.use("/", logsRouter);
+}
 
 // catch 404 and forward to error handler
 app.use((req, res, next) => {
