@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Importa rutas de la aplicacion
 // eslint-disable-next-line import-x/no-useless-path-segments
 import indexRouter from "./routes/index.js"
@@ -28,6 +29,10 @@ import { homeRouter, logsRouter } from "#routes/index.js";
 import { homeRouter, diagnosticsRouter } from "#routes/index.js";
 >>>>>>> ac47ff8 (✨ feat: replace logsRouter with diagnosticsRouter and add diagnostics module for logging tests)
 import usersRouter from "#routes/users.js";
+=======
+// Importamos la función para agregar rutas a la aplicación
+import { addRoutes } from "#routes/index.js";
+>>>>>>> 16a2b43 (✨ FEAT: refactor routing by consolidating route handlers into addRoutes function and remove usersRouter)
 // Importando el configurador de Handlebars para Express
 import { configureHandlebars } from "./lib/handlebars.js";
 // Importando la configuracion de Winston para el logger
@@ -64,6 +69,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Configurar la carpeta de archivos estaticos
 logger.info('🖌️ Creando Servidor de Archivos Estáticos')
 app.use(express.static(path.join(__dirname,'..', 'public')));
@@ -80,6 +86,10 @@ app.use("/users", usersRouter);
 if (process.env.NODE_ENV !== "production") {
   app.use("/", diagnosticsRouter);
 }
+=======
+// Agregamos las rutas utilizando la función addRoutes
+addRoutes(app);
+>>>>>>> 16a2b43 (✨ FEAT: refactor routing by consolidating route handlers into addRoutes function and remove usersRouter)
 
 // catch 404 and forward to error handler
 app.use((req, res, next) => {

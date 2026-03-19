@@ -67,7 +67,17 @@ export default indexRouter;
 >>>>>>> ccf451c (✨ feat: update routing to include logsRouter and replace indexRouter with homeRouter)
 import homeRouter from "../modules/home/home.routes.js";
 import diagnosticsRouter from "../modules/diagnostics/diagnostics.routes.js";
+import usersRouter from "../modules/users/users.routes.js";
 
-export { homeRouter, diagnosticsRouter };
+export function addRoutes(app) {
+  app.use("/", homeRouter);
+  app.use("/users", usersRouter);
 
+<<<<<<< HEAD
 >>>>>>> d603a98 (✨ feat: implement home and users modules with routing and service layers)
+=======
+  if (process.env.NODE_ENV !== "production") {
+    app.use("/", diagnosticsRouter);
+  }
+}
+>>>>>>> 16a2b43 (✨ FEAT: refactor routing by consolidating route handlers into addRoutes function and remove usersRouter)
