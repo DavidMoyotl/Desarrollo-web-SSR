@@ -69,10 +69,17 @@ import homeRouter from "../modules/home/home.routes.js";
 import diagnosticsRouter from "../modules/diagnostics/diagnostics.routes.js";
 import usersRouter from "../modules/users/users.routes.js";
 
-export function addRoutes(app) {
-  app.use("/", homeRouter);
-  app.use("/users", usersRouter);
+const domainRoutes = [
+  { basePath: "/", router: homeRouter },
+  { basePath: "/users", router: usersRouter },
+  {
+    basePath: "/",
+    router: diagnosticsRouter,
+    enabled: process.env.NODE_ENV !== "production",
+  },
+];
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d603a98 (✨ feat: implement home and users modules with routing and service layers)
 =======
@@ -81,3 +88,11 @@ export function addRoutes(app) {
   }
 }
 >>>>>>> 16a2b43 (✨ FEAT: refactor routing by consolidating route handlers into addRoutes function and remove usersRouter)
+=======
+export function addRoutes(app) {
+  for (const { basePath, router, enabled = true } of domainRoutes) {
+    if (!enabled) continue;
+    app.use(basePath, router);
+  }
+}
+>>>>>>> cbf48c0 (✨ feat: refactor routing to consolidate route handlers into domainRoutes array)
