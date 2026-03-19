@@ -12,6 +12,7 @@ import morgan from 'morgan'
 import { fileURLToPath } from 'node:url'
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Importa rutas de la aplicacion
 // eslint-disable-next-line import-x/no-useless-path-segments
 import indexRouter from "./routes/index.js"
@@ -23,6 +24,9 @@ import configureHandlebars from './lib/handlebars.js'
 import logger from "./lib/winston.js"
 =======
 import { homeRouter, logsRouter } from "#routes/index.js";
+=======
+import { homeRouter, diagnosticsRouter } from "#routes/index.js";
+>>>>>>> ac47ff8 (✨ feat: replace logsRouter with diagnosticsRouter and add diagnostics module for logging tests)
 import usersRouter from "#routes/users.js";
 // Importando el configurador de Handlebars para Express
 import { configureHandlebars } from "./lib/handlebars.js";
@@ -74,7 +78,7 @@ app.use("/users", usersRouter);
 >>>>>>> ccf451c (✨ feat: update routing to include logsRouter and replace indexRouter with homeRouter)
 
 if (process.env.NODE_ENV !== "production") {
-  app.use("/", logsRouter);
+  app.use("/", diagnosticsRouter);
 }
 
 // catch 404 and forward to error handler
