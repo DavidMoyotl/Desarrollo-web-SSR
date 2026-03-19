@@ -81,6 +81,7 @@ const domainRoutes = [
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d603a98 (✨ feat: implement home and users modules with routing and service layers)
 =======
   if (process.env.NODE_ENV !== "production") {
@@ -96,3 +97,31 @@ export function addRoutes(app) {
   }
 }
 >>>>>>> cbf48c0 (✨ feat: refactor routing to consolidate route handlers into domainRoutes array)
+=======
+function validateRouteConfig(config, index) {
+  const { basePath, router, enabled } = config;
+
+  if (typeof basePath !== "string" || basePath.length === 0) {
+    throw new TypeError(`domainRoutes[${index}].basePath debe ser un string no vacío`);
+  }
+
+  if (typeof router !== "function") {
+    throw new TypeError(`domainRoutes[${index}].router debe ser un router/middleware de Express`);
+  }
+
+  if (enabled !== undefined && typeof enabled !== "boolean") {
+    throw new TypeError(`domainRoutes[${index}].enabled debe ser boolean cuando se define`);
+  }
+}
+
+export function addRoutes(app) {
+  for (const [index, route] of domainRoutes.entries()) {
+    validateRouteConfig(route, index);
+
+    const { basePath, router, enabled = true } = route;
+    if (!enabled) continue;
+
+    app.use(basePath, router);
+  }
+}
+>>>>>>> 5b2e1a0 (✨ FEAT: enhance route validation by moving logic into validateRouteConfig function)
