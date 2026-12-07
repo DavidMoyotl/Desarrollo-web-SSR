@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { create as createHbsEngine } from 'express-handlebars'
 
 import {registerViteHelper} from './vite.js'
+import { registerIconHelper } from "./icons.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,10 +15,14 @@ export default function configureHandlebars(app) {
   const exphbs = createHbsEngine({
     extname: '.hbs',
     defaultLayout: 'main'
-  })
+  });
 
-  // Registrando el Helper de Vite
-  registerViteHelper(exphbs.handlebars)
+  /// Registramos el helper personalizado "vite" 
+  // para generar URLs de assets con Vite
+  registerViteHelper(exphbs.handlebars);
+
+ // Registramos el helper "randomIcon" para mostrar un icono aleatorio
+  registerIconHelper(exphbs.handlebars);
 
   // Registrando Handlebars en la app Express
   // registro el Engine
