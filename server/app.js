@@ -8,7 +8,7 @@ import morgan from "morgan";
 // Importamos la función para agregar rutas a la aplicación
 import { addRoutes } from "#routes/index.js";
 // Importando el configurador de Handlebars para Express
-import { configureHandlebars } from "./lib/handlebars.js";
+import configureHandlebars from "./lib/handlebars.js";
 // Importando la configuracion de Winston para el logger
 import logger from "./lib/winston.js";
 
