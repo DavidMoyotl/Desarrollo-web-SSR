@@ -10,6 +10,8 @@
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:vite\"",
     "build": "vite build",
     "preview": "npm run build && npm start",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "greet": "echo 'Hola Mundo'",
     "lint:all": "npm run lint:back && npm run lint:front",
     "lint:back": "eslint \"server/**/*.js\"",
@@ -41,8 +43,10 @@
     "globals": "^17.13.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.9.10",
+    "supertest": "^7.3.1",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.3.2"
+     "vite": "^7.3.1",
+    "vitest": "^5.0.4"
   },
   "imports": {
     "#server/*": "./server/*",
